@@ -1,0 +1,75 @@
+{
+    "name": "coolsam/filament-global-tenancy",
+    "description": "Apply Filament tenancy to every panel from one place, with PanelProvider-based excludes.",
+    "keywords": [
+        "coolsam",
+        "laravel",
+        "filament",
+        "filament-plugin",
+        "tenancy",
+        "multi-tenant",
+        "panels"
+    ],
+    "homepage": "https://github.com/coolsam726/filament-global-tenancy",
+    "support": {
+        "issues": "https://github.com/coolsam726/filament-global-tenancy/issues",
+        "source": "https://github.com/coolsam726/filament-global-tenancy"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sam Maosa",
+            "email": "maosa.sam@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.5|^5.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.1",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Coolsam\\GlobalTenancy\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Coolsam\\GlobalTenancy\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Coolsam\\GlobalTenancy\\GlobalTenancyServiceProvider"
+            ],
+            "aliases": {
+                "GlobalTenancy": "Coolsam\\GlobalTenancy\\Facades\\GlobalTenancy"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "lint": "vendor/bin/pint --test",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
+        "test": "vendor/bin/phpunit",
+        "test-coverage": [
+            "@php -r \"is_dir('build/logs') || mkdir('build/logs', 0777, true);\"",
+            "vendor/bin/phpunit --coverage-text --coverage-clover=build/logs/clover.xml",
+            "@php bin/assert-coverage.php build/logs/clover.xml"
+        ]
+    }
+}
