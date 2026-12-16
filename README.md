@@ -24,6 +24,7 @@ Apply the same Filament **tenant model** to every panel from one config — with
 - [Testing](#testing)
 - [Changelog](#changelog)
 - [Contributing](#contributing)
+- [Security](#security)
 - [License](#license)
 
 ## Overview
@@ -195,7 +196,11 @@ See [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
-PRs welcome. Keep Pint / PHPStan / tests green and `src/` at 100% line coverage.
+Please see [CONTRIBUTING](.github/CONTRIBUTING.md). Keep Pint / PHPStan / tests green and `src/` at 100% line coverage.
+
+## Security
+
+Please report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 
