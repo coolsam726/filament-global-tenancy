@@ -30,9 +30,42 @@ Apply the same Filament **tenant model** to every panel from one config — with
 
 Filament tenancy is configured **per panel** (`->tenant(...)`). In a multi-panel app that means editing every `PanelProvider`. **Global Tenancy** registers a single `Panel::configureUsing` callback so every panel gets the same tenant model, slug, and ownership relationship — unless you exclude its provider or the panel already has tenancy.
 
-| Before | After |
-|--------|-------|
-| ![Per-panel tenant calls](docs/images/before-per-panel.png) | ![One global config](docs/images/after-global-config.png) |
+<table>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+<tr>
+<td valign="top">
+
+```php
+// Every PanelProvider...
+->tenant(Team::class, slugAttribute: 'slug')
+
+// FinancePanelProvider.php
+// CrmPanelProvider.php
+// HrPanelProvider.php
+// ... x N panels
+```
+
+</td>
+<td valign="top">
+
+```php
+// config/filament-global-tenancy.php
+return [
+    'enabled' => true,
+    'model' => Team::class,
+    'slug_attribute' => 'slug',
+    'exclude' => [
+        // MarketingPanelProvider::class,
+    ],
+];
+```
+
+</td>
+</tr>
+</table>
 
 | Tenant switcher on one panel | Same tenancy on another panel |
 |------------------------------|-------------------------------|
