@@ -10,6 +10,10 @@ updates:
       semver-major-days: 14
       semver-minor-days: 7
       semver-patch-days: 3
+    ignore:
+      # PHPUnit 13+ requires PHP >= 8.4.1; keep ^11|^12 while CI supports 8.2/8.3.
+      - dependency-name: "phpunit/phpunit"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
